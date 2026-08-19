@@ -1,0 +1,58 @@
+/* ============================================================
+   ECCE TIMETABLE PRINT — A4 Landscape only.
+   (Student Profile print stays portrait — see profile-print.css,
+   which this file does not touch or affect.)
+   ============================================================ */
+
+@page { size: A4 landscape; margin: 12mm 16mm; }
+
+* { box-sizing: border-box; }
+body {
+  font-family: "Segoe UI", Georgia, "Times New Roman", serif;
+  color: #1c2733;
+  margin: 0;
+  font-size: 12pt;
+  line-height: 1.4;
+}
+
+.tt-page { width: 100%; }
+
+/* ---- Letterhead ---- */
+.tp-letterhead {
+  display: flex; align-items: center; gap: 14px;
+  border-bottom: 3px solid #1e5fa8;
+  padding-bottom: 10px; margin-bottom: 18px;
+}
+.tp-logo { width: 60px; height: 60px; object-fit: contain; border-radius: 8px; }
+.tp-letterhead-text { flex: 1; text-align: center; }
+.tp-school-name { font-size: 18pt; font-weight: 800; color: #1e5fa8; margin: 0; letter-spacing: 0.3px; }
+.tp-emis { font-size: 10pt; color: #555; margin: 3px 0 0; }
+.tp-doc-title { font-size: 12pt; color: #f2a53f; font-weight: 700; margin: 4px 0 0; text-transform: uppercase; letter-spacing: 1px; }
+
+/* ---- Timetable table — sized to fill the landscape page, no cut-off ---- */
+.tp-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.tp-table thead th {
+  background: #1e5fa8; color: #fff; font-size: 12.5pt; font-weight: 700;
+  padding: 10px 12px; text-align: left; border: 1px solid #164a85;
+}
+.tp-table thead th:first-child { width: 12%; text-align: center; }
+.tp-table thead th:nth-child(3), .tp-table thead th:nth-child(4) { width: 16%; text-align: center; }
+
+.tp-table tbody td {
+  border: 1px solid #d7dee7; padding: 12px; font-size: 13pt; word-wrap: break-word;
+}
+.tp-table tbody tr:nth-child(even) { background: #f4f6f9; }
+.tp-period { text-align: center; font-weight: 700; color: #1e5fa8; }
+.tp-activity { font-weight: 600; color: #16324f; }
+.tp-time { text-align: center; white-space: nowrap; }
+
+/* ---- Footer ---- */
+.tp-footer {
+  margin-top: 26px; display: flex; justify-content: space-between; align-items: flex-end;
+  border-top: 1px solid #d7dee7; padding-top: 12px; font-size: 10.5pt; color: #666;
+}
+.tp-sign-block { font-size: 11pt; color: #333; }
+
+@media print {
+  .no-print { display: none !important; }
+}

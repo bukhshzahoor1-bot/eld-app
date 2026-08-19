@@ -1,0 +1,78 @@
+/* ============================================================
+   STUDENT PROFILE PRINT — Premium Government School record
+   design. A4 Portrait. One complete profile per page.
+   ============================================================ */
+
+@page { size: A4 portrait; margin: 14mm 16mm; }
+
+* { box-sizing: border-box; }
+body {
+  font-family: "Segoe UI", Georgia, "Times New Roman", serif;
+  color: #1c2733;
+  margin: 0;
+  font-size: 10.5pt;
+  line-height: 1.4;
+}
+
+.profile-page { page-break-after: always; }
+
+/* ---- Letterhead ---- */
+.pf-letterhead {
+  display: flex; align-items: center; gap: 14px;
+  border-bottom: 3px solid #1e5fa8;
+  padding-bottom: 10px; margin-bottom: 16px;
+}
+.pf-logo { width: 60px; height: 60px; object-fit: contain; border-radius: 8px; }
+.pf-letterhead-text { flex: 1; text-align: center; }
+.pf-school-name { font-size: 16pt; font-weight: 800; color: #1e5fa8; margin: 0; letter-spacing: 0.3px; }
+.pf-emis { font-size: 9.5pt; color: #555; margin: 3px 0 0; }
+.pf-doc-title { font-size: 10.5pt; color: #f2a53f; font-weight: 700; margin: 4px 0 0; text-transform: uppercase; letter-spacing: 1px; }
+
+/* ---- Student header block (photo + name) ---- */
+.pf-student-head {
+  display: flex; gap: 18px; align-items: center;
+  background: #f4f6f9; border-radius: 10px; padding: 14px 16px; margin-bottom: 18px;
+  border: 1px solid #e1e6ec;
+}
+.pf-photo { width: 90px; height: 90px; border-radius: 10px; object-fit: cover; border: 2px solid #1e5fa8; background: #fff; }
+.pf-photo-placeholder {
+  width: 90px; height: 90px; border-radius: 10px; border: 2px dashed #b7c3d1;
+  display: flex; align-items: center; justify-content: center; font-size: 30pt; color: #9db8d8; background: #fff;
+}
+.pf-student-name { font-size: 15pt; font-weight: 800; margin: 0 0 4px; color: #16324f; }
+.pf-student-sub { font-size: 9.5pt; color: #555; }
+
+/* ---- Info sections (auto-generated field grid) ---- */
+.pf-section-title {
+  background: #fde3cc; color: #1e5fa8; font-weight: 700; font-size: 10pt;
+  padding: 5px 10px; border-radius: 6px; margin: 14px 0 8px;
+}
+.pf-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+  border: 1px solid #d7dee7; border-radius: 8px; overflow: hidden;
+}
+.pf-field {
+  display: flex; border-bottom: 1px solid #e6eaf0; border-right: 1px solid #e6eaf0;
+  padding: 6px 10px; font-size: 9.8pt;
+}
+.pf-field:nth-child(2n) { border-right: none; }
+.pf-field-label { flex: 0 0 46%; font-weight: 700; color: #46586e; }
+.pf-field-value { flex: 1; color: #16324f; word-break: break-word; }
+.pf-field-value.empty { color: #aab3bd; }
+
+.pf-remarks-box {
+  border: 1px solid #d7dee7; border-radius: 8px; min-height: 50px; padding: 8px 10px;
+  margin-top: 6px; font-size: 9.8pt; white-space: pre-wrap;
+}
+
+/* ---- Footer ---- */
+.pf-footer {
+  margin-top: 22px; display: flex; justify-content: space-between; align-items: flex-end;
+  border-top: 1px solid #d7dee7; padding-top: 10px; font-size: 9pt; color: #666;
+}
+.pf-sign-block { text-align: center; }
+.pf-sign-line { border-top: 1px solid #333; width: 160px; margin-top: 26px; padding-top: 3px; }
+
+@media print {
+  .no-print { display: none !important; }
+}

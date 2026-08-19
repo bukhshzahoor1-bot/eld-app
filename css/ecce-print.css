@@ -1,0 +1,58 @@
+/* ============================================================
+   ECCE KIT INVENTORY PRINT — A4, duplex-friendly, repeating
+   table headers, no cut-off rows, clear pictures, compact
+   layout so the full 84-item list prints efficiently.
+   ============================================================ */
+
+@page { size: A4 portrait; margin: 10mm 11mm; }
+
+* { box-sizing: border-box; }
+body { font-family: Georgia, "Times New Roman", serif; color: #111; font-size: 8.5pt; line-height: 1.2; margin: 0; }
+
+.kp-header { text-align: center; margin-bottom: 4px; }
+.kp-header h1 { font-size: 14pt; color: #1e5fa8; margin: 0; }
+.kp-header h2 { font-size: 10pt; color: #333; margin: 2px 0 0; font-weight: 400; }
+
+table.kp-info { width: 100%; border-collapse: collapse; margin: 6px 0; font-size: 8.5pt; }
+table.kp-info td { padding: 2px 4px; border-bottom: 1px solid #999; }
+.kp-label { font-weight: 700; white-space: nowrap; width: 15%; }
+.kp-val { border-bottom: 1px solid #333; width: 35%; }
+
+table.kp-summary-table { width: 100%; border-collapse: collapse; margin-bottom: 6px; }
+table.kp-summary-table td {
+  text-align: center; border: 1px solid #555; padding: 3px 4px; font-size: 7.5pt; background: #f4f6f9;
+}
+table.kp-summary-table td b { font-size: 10pt; color: #1e5fa8; }
+
+.kp-domain { margin-top: 3px; }
+.kp-domain-title {
+  background: #fde3cc; font-weight: 700; padding: 2px 8px; font-size: 9pt; color: #1e5fa8;
+}
+
+table.kp-table {
+  width: 100%; border-collapse: collapse; margin-bottom: 4px; font-size: 7.3pt; table-layout: fixed;
+}
+table.kp-table thead { display: table-header-group; }
+table.kp-table tr { page-break-inside: avoid; }
+table.kp-table th, table.kp-table td { border: 1px solid #777; padding: 1.5px 3px; vertical-align: middle; word-wrap: break-word; line-height: 1.15; }
+table.kp-table th { background: #dbe9f7; font-size: 7pt; text-align: center; padding: 2px 3px; }
+
+.kp-col-sr { width: 4.5%; text-align: center; }
+.kp-col-pic { width: 7%; text-align: center; }
+.kp-col-name { width: 16%; font-weight: 700; }
+.kp-col-desc { width: 37%; font-size: 7pt; }
+.kp-col-num { width: 6.5%; text-align: center; }
+.kp-balance { font-weight: 700; color: #1e5fa8; }
+
+.kp-thumb { width: 24px; height: 24px; object-fit: cover; border-radius: 3px; border: 1px solid #999; display: block; margin: 0 auto; }
+.kp-thumb-placeholder {
+  width: 24px; height: 24px; display: flex; align-items: center; justify-content: center;
+  color: #aaa; border: 1px dashed #ccc; border-radius: 3px; margin: 0 auto; font-size: 7pt;
+}
+
+table.kp-sign { width: 100%; margin-top: 10px; font-size: 8.5pt; }
+table.kp-sign td { padding: 10px 6px 0; }
+
+@media print {
+  .no-print { display: none !important; }
+}

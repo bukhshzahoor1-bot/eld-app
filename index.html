@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>Punjab ELDS Digital Assessment System</title>
+<meta name="theme-color" content="#1e5fa8">
+<meta name="description" content="Official Punjab ELDS digital assessment checklist for ages 3, 4 and 5.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-96.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ELDS Assess">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ================= ACTIVATION GATE (email + unique code) ================= -->
+<div id="activationScreen" class="hidden">
+  <div class="login-card">
+    <div class="logo-row"><span>🔐</span><span>📋</span><span>🎓</span></div>
+    <h1>Activate This Device</h1>
+    <p class="subtitle">Enter the email and unique access code<br>you were given to use this app.</p>
+    <form id="activationForm" onsubmit="submitActivationCode(event)">
+      <label for="activationEmail">Email Address</label>
+      <input type="email" id="activationEmail" class="input" autocomplete="email" required>
+      <label for="activationCode">Access Code</label>
+      <input type="text" id="activationCode" class="input" autocomplete="off" required placeholder="e.g. ELDS-A3F9-1287">
+      <div class="error-text" id="activationError"></div>
+      <button type="submit" class="btn btn-primary" id="activationSubmitBtn">Activate</button>
+    </form>
+    <div class="demo-hint">
+      Each access code can only be activated on <b>one device</b>. If you don't have a code, contact your app administrator.
+    </div>
+  </div>
+</div>
+
+<!-- ================= LOGIN ================= -->
+<div id="loginScreen" class="hidden">
+  <div class="login-card">
+    <div class="logo-row"><span>📋</span><span>🇵🇰</span><span>🎓</span></div>
+    <h1>Punjab ELDS Assessment</h1>
+    <p class="subtitle">Early Learning &amp; Development Standards<br>Digital Assessment System</p>
+    <form id="loginForm">
+      <label for="loginUsername">Username</label>
+      <input type="text" id="loginUsername" class="input" autocomplete="username" required>
+      <label for="loginPassword">Password</label>
+      <input type="password" id="loginPassword" class="input" autocomplete="current-password" required>
+      <div class="checkbox-row">
+        <input type="checkbox" id="loginRemember">
+        <label for="loginRemember" style="margin:0;font-weight:400;">Remember me on this device</label>
+      </div>
+      <div class="error-text" id="loginError"></div>
+      <button type="submit" class="btn btn-primary">Login</button>
+    </form>
+    <div class="demo-hint">
+      <b>First time here?</b> Default login:<br>
+      Username: <b>teacher</b> &nbsp; Password: <b>teacher123</b><br>
+      You can change this later in Settings.
+    </div>
+  </div>
+</div>
+
+<!-- ================= APP SHELL ================= -->
+<div id="appShell" class="hidden">
+
+  <div class="topbar">
+    <button class="hamburger" onclick="document.getElementById('mobileNav').classList.toggle('open')">☰</button>
+    <div class="brand"><span class="emoji">📋</span> ELDS Assessment</div>
+    <div class="userinfo">
+      <div id="navUserName">-</div>
+      <div id="navSchoolName">-</div>
+    </div>
+  </div>
+
+  <nav class="mobile-nav" id="mobileNav">
+    <a class="nav-link" data-view="dashboard" href="#" onclick="navigateTo('dashboard');return false;"><span class="emoji">🏠</span>Dashboard</a>
+    <a class="nav-link" data-view="students" href="#" onclick="navigateTo('students');return false;"><span class="emoji">🧒</span>Students</a>
+    <a class="nav-link" data-view="assessment" href="#" onclick="navigateTo('assessment');return false;"><span class="emoji">📝</span>Assessment</a>
+    <a class="nav-link" data-view="reports" href="#" onclick="navigateTo('reports');return false;"><span class="emoji">📊</span>Reports</a>
+    <a class="nav-link" data-view="ecceKit" href="#" onclick="navigateTo('ecceKit');return false;"><span class="emoji">🧰</span>ECCE Kit</a>
+    <a class="nav-link" data-view="timetable" href="#" onclick="navigateTo('timetable');return false;"><span class="emoji">🕒</span>Timetable</a>
+    <a class="nav-link" data-view="settings" href="#" onclick="navigateTo('settings');return false;"><span class="emoji">⚙️</span>Settings</a>
+    <div class="nav-footer">
+      <button class="btn btn-secondary" style="width:100%" onclick="App.logout()">🚪 Logout</button>
+    </div>
+  </nav>
+  <div class="nav-scrim" onclick="document.getElementById('mobileNav').classList.remove('open')"></div>
+
+  <main class="content">
+
+    <!-- ===== DASHBOARD ===== -->
+    <section class="view" id="view-dashboard">
+      <div class="dash-clock">
+        <div><div class="time" id="liveTime">--:--:--</div><div class="date" id="liveDate">-</div></div>
+        <button class="btn btn-secondary" onclick="navigateTo('students'); setTimeout(()=>openStudentForm(),50)">+ Add Student</button>
+      </div>
+
+      <div class="news-ticker">
+        <span class="news-ticker-label">📢 NOTICE</span>
+        <div class="news-ticker-track">
+          <div class="news-ticker-content">
+            <span>ZAHOOR BUKHSH PST GBHS PALLU SHAH</span>
+            <span>ZAHOOR BUKHSH PST GBHS PALLU SHAH</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat-card"><div class="stat-value" id="statTotalStudents">0</div><div class="stat-label">Total Students</div></div>
+        <div class="stat-card"><div class="stat-value" id="statCompleted">0</div><div class="stat-label">Completed Assessments</div></div>
+        <div class="stat-card"><div class="stat-value" id="statPending">0</div><div class="stat-label">Pending Assessments</div></div>
+        <div class="stat-card"><div class="stat-value" id="statToday">0</div><div class="stat-label">Today's Assessments</div></div>
+        <div class="stat-card"><div class="stat-value" id="statBoys">0</div><div class="stat-label">Total Boys</div></div>
+        <div class="stat-card"><div class="stat-value" id="statGirls">0</div><div class="stat-label">Total Girls</div></div>
+      </div>
+
+      <h1>Quick Access</h1>
+      <div class="quick-cards">
+        <button class="quick-card" onclick="navigateTo('students')"><span class="emoji">3️⃣</span>3 Years<br><span id="stat3y" class="muted">0</span> students</button>
+        <button class="quick-card" onclick="navigateTo('students')"><span class="emoji">4️⃣</span>4 Years<br><span id="stat4y" class="muted">0</span> students</button>
+        <button class="quick-card" onclick="navigateTo('students')"><span class="emoji">5️⃣</span>5 Years &amp; up<br><span id="stat5y" class="muted">0</span> students</button>
+        <button class="quick-card" onclick="navigateTo('students')"><span class="emoji">🧒</span>Student Management</button>
+        <button class="quick-card" onclick="navigateTo('assessment')"><span class="emoji">📝</span>Assessment</button>
+        <button class="quick-card" onclick="navigateTo('reports')"><span class="emoji">📊</span>Reports</button>
+        <button class="quick-card" onclick="navigateTo('ecceKit')"><span class="emoji">🧰</span>ECCE Kit</button>
+        <button class="quick-card" onclick="printWholeSchool()"><span class="emoji">🖨️</span>Print Center</button>
+        <button class="quick-card" onclick="navigateTo('settings')"><span class="emoji">⚙️</span>Settings</button>
+      </div>
+    </section>
+
+    <!-- ===== STUDENTS ===== -->
+    <section class="view hidden" id="view-students">
+      <h1>Student Management</h1>
+      <div class="toolbar">
+        <input type="search" id="studentSearch" class="input" placeholder="Search name, admission no, father, teacher..." oninput="renderStudentsList()">
+        <select id="filterAgeGroup" class="input" style="max-width:140px" onchange="renderStudentsList()">
+          <option value="">All Ages</option>
+          <option value="3">3 Years</option>
+          <option value="4">4 Years</option>
+          <option value="5">5 Years+</option>
+        </select>
+        <select id="filterGender" class="input" style="max-width:120px" onchange="renderStudentsList()">
+          <option value="">All Genders</option>
+          <option value="M">Boys</option>
+          <option value="F">Girls</option>
+        </select>
+        <select id="sortStudents" class="input" style="max-width:140px" onchange="renderStudentsList()">
+          <option value="name">Sort: Name</option>
+          <option value="age">Sort: Age Group</option>
+          <option value="recent">Sort: Recently Added</option>
+        </select>
+        <button class="btn btn-primary" onclick="openStudentForm()">+ Add Student</button>
+      </div>
+      <div class="toolbar">
+        <span id="studentsCount" class="muted small">0 student(s)</span>
+        <button class="btn btn-small" onclick="printSelectedStudents()">🖨️ Print Checklist (Selected)</button>
+        <button class="btn btn-small" onclick="printSelectedStudentProfiles()">📇 Print Profile (Selected)</button>
+        <button class="btn btn-small" onclick="printAllStudentProfiles()">📇 Bulk Print All Profiles</button>
+        <button class="btn btn-small" onclick="bulkDeleteSelected()">🗑️ Delete Selected</button>
+        <button class="btn btn-small" onclick="exportStudentsCSV()">⬇️ Export CSV</button>
+        <button class="btn btn-small" onclick="exportStudentsJSON()">⬇️ Export JSON</button>
+        <label class="btn btn-small" style="cursor:pointer;">⬆️ Import
+          <input type="file" accept=".csv,.json" style="display:none" onchange="importStudentsFile(this)">
+        </label>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr>
+            <th><input type="checkbox" onclick="toggleSelectAllStudents(this)"></th>
+            <th>Photo</th><th>Name</th><th>B-Form No</th><th>Gender</th><th>Age</th><th>Checklist</th><th>Class</th><th>Status</th><th>Actions</th>
+          </tr></thead>
+          <tbody id="studentsTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===== ASSESSMENT ===== -->
+    <section class="view hidden" id="view-assessment">
+      <h1>Assessment</h1>
+      <div id="assessmentContainer"></div>
+    </section>
+
+    <!-- ===== REPORTS ===== -->
+    <section class="view hidden" id="view-reports">
+      <h1>Reports</h1>
+      <div class="stat-grid">
+        <div class="stat-card"><div class="stat-value" id="reportCompleted">0</div><div class="stat-label">Completed</div></div>
+        <div class="stat-card"><div class="stat-value" id="reportPending">0</div><div class="stat-label">Pending</div></div>
+      </div>
+      <div class="report-grid">
+        <div class="card"><h3>Age-wise Distribution</h3><canvas id="chartAgeGroup" width="280" height="220"></canvas></div>
+        <div class="card"><h3>Gender-wise Distribution</h3><canvas id="chartGender" width="280" height="220"></canvas></div>
+        <div class="card"><h3>Performance Levels</h3><canvas id="chartPerformance" width="560" height="240"></canvas></div>
+        <div class="card">
+          <h3>Class-wise Student Count</h3>
+          <div class="table-wrap">
+          <table class="data-table"><thead><tr><th>Class</th><th>Students</th></tr></thead>
+          <tbody id="teacherReportTable"></tbody></table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ECCE KIT ===== -->
+    <section class="view hidden" id="view-ecceKit">
+      <h1>ECCE Kit Inventory</h1>
+      <div id="kitSummary" class="kit-summary"></div>
+      <div class="toolbar">
+        <input type="search" id="kitSearch" class="input" placeholder="Search item, corner, description..." oninput="renderEcceKitList()">
+        <select id="kitFilterCorner" class="input" style="max-width:200px" onchange="renderEcceKitList()">
+          <option value="">All Corners</option>
+        </select>
+        <button class="btn btn-primary" onclick="addEcceKitItem()">+ Add Item</button>
+      </div>
+      <div class="toolbar">
+        <button class="btn btn-small" onclick="printEcceKit()">🖨️ Print ECCE Kit Inventory</button>
+        <button class="btn btn-small" onclick="restoreMissingEcceKitItems()">♻️ Restore Missing Master-List Items</button>
+      </div>
+      <div id="kitListWrap"></div>
+    </section>
+
+    <!-- ===== ECCE TIMETABLE ===== -->
+    <section class="view hidden" id="view-timetable">
+      <h1>ECCE Daily Timetable</h1>
+      <p class="muted small">Default ECCE daily routine — activity names and timings are pre-filled but fully editable. Save your changes, or print an A4 landscape copy for the classroom wall.</p>
+      <div class="card">
+        <table class="tt-edit-table" id="timetableTable">
+          <thead>
+            <tr><th>Period</th><th>Activity</th><th>From</th><th>To</th></tr>
+          </thead>
+          <tbody id="timetableTableBody"></tbody>
+        </table>
+        <div class="btn-row" style="margin-top:14px">
+          <button class="btn btn-primary" onclick="saveTimetable()">💾 Save Changes</button>
+          <button class="btn btn-secondary" onclick="printTimetable()">🖨️ Print Timetable (A4 Landscape)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SETTINGS ===== -->
+    <section class="view hidden" id="view-settings">
+      <h1>Settings</h1>
+
+      <div class="card">
+        <h3>School &amp; Teacher Profile</h3>
+        <p class="muted small">Fill this in once — it will be used automatically on every student's checklist and profile print, so you never have to re-type it.</p>
+        <p>Username: <b id="settingsUsername">-</b></p>
+        <div class="photo-uploader">
+          <img id="schoolLogoPreview" src="icons/icon-192.png" alt="School logo" style="border-radius:8px;">
+          <div>
+            <label class="btn btn-small" style="cursor:pointer;display:inline-block;">Upload School Logo
+              <input type="file" accept="image/*" style="display:none" onchange="onSchoolLogoSelected(this)">
+            </label>
+            <button type="button" class="btn btn-small" onclick="removeSchoolLogo()">Remove</button>
+          </div>
+        </div>
+        <div class="grid-2">
+          <label>School Name<input type="text" id="f_school_settings" class="input autocap"></label>
+          <label>School EMIS Code<input type="text" id="f_emis_settings" class="input"></label>
+        </div>
+        <div class="grid-2" style="margin-top:12px">
+          <label>Teacher Name<input type="text" id="f_teacherName_settings" class="input autocap"></label>
+          <label>Teacher Age<input type="number" id="f_teacherAge_settings" class="input" min="18" max="70"></label>
+        </div>
+        <label style="margin-top:12px">Teacher Contact Number<input type="tel" id="f_teacherContact_settings" class="input"></label>
+        <button class="btn btn-primary" style="margin-top:10px" onclick="saveSchoolProfile()">Save Profile</button>
+      </div>
+
+      <div class="card">
+        <h3>Change Password</h3>
+        <form id="passwordForm" onsubmit="event.preventDefault(); changePassword();">
+          <label>Current Password<input type="password" id="f_currentPassword" class="input" required></label>
+          <label>New Password<input type="password" id="f_newPassword" class="input" required></label>
+          <button type="submit" class="btn btn-secondary" style="margin-top:10px">Update Password</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h3>Appearance</h3>
+        <div class="switch-row">
+          <span>Dark Mode</span>
+          <label class="checkbox-row"><input type="checkbox" id="themeToggle" onchange="onThemeToggle(this)"></label>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Backup &amp; Restore</h3>
+        <div class="btn-row">
+          <button class="btn btn-secondary" onclick="exportFullDatabaseJSON()">⬇️ Download Full Backup</button>
+          <label class="btn btn-secondary" style="cursor:pointer;">⬆️ Restore Backup
+            <input type="file" accept=".json" style="display:none" onchange="importBackupFile(this)">
+          </label>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Recycle Bin</h3>
+        <div id="recycleBinList"></div>
+      </div>
+
+      <div class="card">
+        <h3 style="color:var(--red)">Danger Zone</h3>
+        <button class="btn btn-danger" onclick="clearAllData()">Clear All Data</button>
+      </div>
+    </section>
+
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="bnav-item" data-view="dashboard" onclick="navigateTo('dashboard')"><span class="emoji">🏠</span>Home</button>
+    <button class="bnav-item" data-view="students" onclick="navigateTo('students')"><span class="emoji">🧒</span>Students</button>
+    <button class="bnav-item" data-view="assessment" onclick="navigateTo('assessment')"><span class="emoji">📝</span>Assess</button>
+    <button class="bnav-item" data-view="reports" onclick="navigateTo('reports')"><span class="emoji">📊</span>Reports</button>
+    <button class="bnav-item" data-view="ecceKit" onclick="navigateTo('ecceKit')"><span class="emoji">🧰</span>Kit</button>
+    <button class="bnav-item" data-view="timetable" onclick="navigateTo('timetable')"><span class="emoji">🕒</span>Timetable</button>
+    <button class="bnav-item" data-view="settings" onclick="navigateTo('settings')"><span class="emoji">⚙️</span>Settings</button>
+  </nav>
+</div>
+
+<!-- ================= STUDENT MODAL ================= -->
+<div class="modal-backdrop hidden" id="studentModal">
+  <div class="modal-box">
+    <h2 id="studentModalTitle">Add Student</h2>
+    <form id="studentForm" onsubmit="saveStudentForm(event)">
+      <div class="photo-uploader">
+        <img id="photoPreview" src="icons/avatar-placeholder.svg" alt="Student photo">
+        <div>
+          <label class="btn btn-small" style="cursor:pointer;display:inline-block;">Upload Photo
+            <input type="file" accept="image/*" style="display:none" onchange="onPhotoSelected(this)">
+          </label>
+          <button type="button" class="btn btn-small" onclick="removePhoto()">Remove</button>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <label>B-Form Number<input type="text" id="f_bFormNumber" class="input" placeholder="XXXXX-XXXXXXX-X" maxlength="15"></label>
+        <label>Registration Number<input type="text" id="f_regNo" class="input"></label>
+        <label>Roll Number<input type="text" id="f_rollNo" class="input"></label>
+      </div>
+      <div class="grid-2" style="margin-top:12px">
+        <label>Student Name *<input type="text" id="f_name" class="input autocap" required></label>
+        <label>Gender
+          <select id="f_gender" class="input"><option value="M">Boy</option><option value="F">Girl</option></select>
+        </label>
+      </div>
+      <div class="grid-2" style="margin-top:12px">
+        <label>Father's Name<input type="text" id="f_fatherName" class="input autocap"></label>
+        <label>Father's CNIC<input type="text" id="f_fatherCnic" class="input" placeholder="XXXXX-XXXXXXX-X" maxlength="15"></label>
+      </div>
+      <div class="grid-2" style="margin-top:12px">
+        <label>Date of Birth<input type="date" id="f_dob" class="input" onchange="updateModalAgePreview()"></label>
+        <label>Checklist Category (auto)
+          <select id="f_ageGroup" class="input">
+            <option value="3">3 Years</option><option value="4">4 Years</option><option value="5">5 Years &amp; up</option>
+          </select>
+        </label>
+      </div>
+      <div class="age-preview" id="modalAgeCalc"></div>
+
+      <div class="grid-2" style="margin-top:4px">
+        <label>Class<input type="text" id="f_className" class="input"></label>
+        <label>Section
+          <select id="f_section" class="input">
+            <option value="">Select Section</option>
+            <option value="ECCE 1" selected>ECCE 1</option>
+            <option value="ECCE 2">ECCE 2</option>
+          </select>
+        </label>
+      </div>
+      <label style="margin-top:12px">District
+        <select id="f_district" class="input">
+          <option value="Attock">Attock</option>
+          <option value="Bahawalnagar">Bahawalnagar</option>
+          <option value="Bahawalpur">Bahawalpur</option>
+          <option value="Bhakkar">Bhakkar</option>
+          <option value="Chakwal">Chakwal</option>
+          <option value="Chiniot">Chiniot</option>
+          <option value="Dera Ghazi Khan">Dera Ghazi Khan</option>
+          <option value="Faisalabad">Faisalabad</option>
+          <option value="Gujranwala">Gujranwala</option>
+          <option value="Gujrat">Gujrat</option>
+          <option value="Hafizabad">Hafizabad</option>
+          <option value="Jhang">Jhang</option>
+          <option value="Jhelum">Jhelum</option>
+          <option value="Kasur">Kasur</option>
+          <option value="Khanewal">Khanewal</option>
+          <option value="Khushab">Khushab</option>
+          <option value="Lahore">Lahore</option>
+          <option value="Layyah">Layyah</option>
+          <option value="Lodhran">Lodhran</option>
+          <option value="Mandi Bahauddin">Mandi Bahauddin</option>
+          <option value="Mianwali">Mianwali</option>
+          <option value="Multan">Multan</option>
+          <option value="Muzaffargarh">Muzaffargarh</option>
+          <option value="Nankana Sahib">Nankana Sahib</option>
+          <option value="Narowal">Narowal</option>
+          <option value="Okara">Okara</option>
+          <option value="Pakpattan">Pakpattan</option>
+          <option value="Rahim Yar Khan" selected>Rahim Yar Khan</option>
+          <option value="Rajanpur">Rajanpur</option>
+          <option value="Rawalpindi">Rawalpindi</option>
+          <option value="Sahiwal">Sahiwal</option>
+          <option value="Sargodha">Sargodha</option>
+          <option value="Sheikhupura">Sheikhupura</option>
+          <option value="Sialkot">Sialkot</option>
+          <option value="Toba Tek Singh">Toba Tek Singh</option>
+          <option value="Taunsa">Taunsa</option>
+          <option value="Vehari">Vehari</option>
+          <option value="Wazirabad">Wazirabad</option>
+        </select>
+      </label>
+      <div class="grid-2" style="margin-top:12px">
+        <label>Village/Area<input type="text" id="f_village" class="input"></label>
+        <label>Parent Mobile<input type="tel" id="f_parentMobile" class="input"></label>
+      </div>
+      <label style="margin-top:12px">Address<input type="text" id="f_address" class="input"></label>
+      <label style="margin-top:12px">Blood Group
+        <select id="f_bloodGroup" class="input">
+          <option value="">Select Blood Group</option>
+          <option value="A+">A+</option>
+          <option value="A-">A-</option>
+          <option value="B+">B+</option>
+          <option value="B-">B-</option>
+          <option value="AB+">AB+</option>
+          <option value="AB-">AB-</option>
+          <option value="O+">O+</option>
+          <option value="O-">O-</option>
+        </select>
+      </label>
+      <label style="margin-top:12px">Remarks<textarea id="f_remarks" class="input"></textarea></label>
+
+      <div class="form-actions">
+        <button type="button" class="btn btn-secondary" onclick="closeStudentForm()">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save Student</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ================= PHOTO EDITOR (move / zoom / crop / set) ================= -->
+<div class="modal-backdrop hidden" id="photoEditorModal">
+  <div class="modal-box photo-editor-box">
+    <h2>Adjust Photo</h2>
+    <p class="muted small">Drag the picture to move it, use the slider to zoom, then press Set/Confirm.</p>
+    <div class="photo-editor-stage">
+      <canvas id="photoEditorCanvas" width="300" height="300"></canvas>
+    </div>
+    <label class="photo-editor-controls">Zoom
+      <input type="range" id="photoEditorZoom" min="100" max="300" value="100" oninput="onPhotoEditorZoom(this)">
+    </label>
+    <div class="form-actions">
+      <button type="button" class="btn btn-secondary" onclick="cancelPhotoEdit()">Cancel</button>
+      <button type="button" class="btn btn-primary" onclick="confirmPhotoEdit()">Set / Confirm</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/checklist-data.js"></script>
+<script src="js/ecce-kit-data.js"></script>
+<script src="js/db.js"></script>
+<script src="js/photo-editor.js"></script>
+<script src="js/students.js"></script>
+<script src="js/assessment.js"></script>
+<script src="js/reports.js"></script>
+<script src="js/settings.js"></script>
+<script src="js/ecce-kit.js"></script>
+<script src="js/timetable.js"></script>
+<script src="js/print.js"></script>
+<script src="js/app.js"></script>
+
+<!-- Activation gate (email + unique device-locked access code) -->
+<script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore-compat.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/activation-gate.js"></script>
+
+<script>
+  initActivationGate();
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("service-worker.js").catch(() => {});
+    });
+  }
+</script>
+</body>
+</html>

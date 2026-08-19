@@ -1,0 +1,46 @@
+/* ============================================================
+   PRINT STYLESHEET — mirrors the ORIGINAL Punjab ELDS
+   checklist layout for A4 printing / PDF export.
+   Tuned to fit 4 pages per student (same as the source PDF).
+   ============================================================ */
+
+@page { size: A4 portrait; margin: 12mm 13mm; }
+
+* { box-sizing: border-box; }
+body { font-family: Georgia, "Times New Roman", serif; color: #111; font-size: 10.5pt; line-height: 1.35; margin: 0; }
+
+.print-page { page-break-after: always; }
+.page-break { page-break-after: always; }
+
+.p-header { text-align: center; margin-bottom: 10px; }
+.p-header h1 { font-size: 15pt; color: #1e5fa8; margin: 0; }
+.p-header h2 { font-size: 13pt; color: #1e5fa8; margin: 2px 0 0; }
+
+table.p-info { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 10pt; }
+table.p-info td { padding: 3px 5px; border-bottom: 1px solid #999; }
+.p-label { font-weight: 700; white-space: nowrap; width: 20%; }
+.p-val { border-bottom: 1px solid #333; }
+
+.p-scale-legend { font-size: 10pt; margin: 8px 0; }
+
+.p-domain { margin-top: 10px; }
+.p-domain-title { background: #fde3cc; font-weight: 700; padding: 5px 8px; font-size: 11.5pt; color: #1e5fa8; }
+.p-standard { font-style: italic; font-size: 9.5pt; margin: 3px 0 6px; }
+.p-standard-inline { font-style: italic; font-weight: 400; font-size: 8.5pt; margin-top: 2px; }
+
+table.p-table { width: 100%; border-collapse: collapse; margin-bottom: 8px; font-size: 9.5pt; }
+table.p-table thead { display: table-header-group; }
+table.p-table th, table.p-table td { border: 1px solid #555; padding: 3px 5px; }
+table.p-table th { background: #dbe9f7; font-size: 9pt; }
+.p-idx { width: 7%; text-align: center; }
+.p-cell { width: 7%; text-align: center; }
+
+.p-comments { margin-top: 12px; font-size: 10pt; }
+.p-comments-box { border: 1px solid #444; min-height: 60px; margin-top: 4px; padding: 5px; }
+.p-final { margin-top: 10px; font-size: 11pt; }
+table.p-sign { width: 100%; margin-top: 20px; font-size: 10pt; }
+table.p-sign td { padding: 10px 0; }
+
+@media print {
+  .no-print { display: none !important; }
+}
